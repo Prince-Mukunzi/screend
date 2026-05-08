@@ -1,0 +1,1 @@
+"""AI analysis — Ollama integration."""

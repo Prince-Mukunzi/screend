@@ -1,0 +1,76 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "screen-vault",
+  "title": "Screen Vault",
+  "description": "AI-powered screenshot organizer — search, preview, and manage your screenshots",
+  "icon": "icon.png",
+  "author": "whoismukunzi",
+  "categories": ["Productivity", "System"],
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "apiUrl",
+      "title": "API URL",
+      "description": "Smart Screenshots API server URL",
+      "type": "textfield",
+      "default": "http://127.0.0.1:7899",
+      "required": false
+    }
+  ],
+  "commands": [
+    {
+      "name": "recent-screenshots",
+      "title": "Recent Screenshots",
+      "subtitle": "Smart Screenshots",
+      "description": "View and manage your recent screenshots",
+      "mode": "view"
+    },
+    {
+      "name": "search-screenshots",
+      "title": "Search Screenshots",
+      "subtitle": "Smart Screenshots",
+      "description": "Search screenshots by text, tags, or AI semantic search",
+      "mode": "view"
+    },
+    {
+      "name": "menu-bar",
+      "title": "Screenshot Status",
+      "subtitle": "Smart Screenshots",
+      "description": "Menu bar showing latest screenshots and quick actions",
+      "mode": "menu-bar",
+      "interval": "5m"
+    },
+    {
+      "name": "open-folder",
+      "title": "Open Screenshots Folder",
+      "subtitle": "Smart Screenshots",
+      "description": "Open the organized screenshots folder in Finder",
+      "mode": "no-view"
+    },
+    {
+      "name": "reprocess",
+      "title": "Reprocess Screenshot",
+      "subtitle": "Smart Screenshots",
+      "description": "Re-analyze a screenshot with AI",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.0",
+    "@raycast/utils": "^1.17.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "22.10.2",
+    "@types/react": "19.0.2",
+    "eslint": "^9.16.0",
+    "typescript": "^5.7.2",
+    "react": "^19.0.0"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "lint": "ray lint"
+  }
+}

@@ -1,0 +1,14 @@
+# screend — gitignored files
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+node_modules/
+.DS_Store
+config.yaml
+*.pid

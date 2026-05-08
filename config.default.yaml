@@ -1,0 +1,75 @@
+# screend — Default Configuration
+# Override by creating config.yaml at:
+#   ~/Library/Application Support/screend/config.yaml
+# Or set SCREEND_* environment variables.
+
+# Folders to watch for new screenshots
+watch_folders:
+  - ~/Desktop
+  - ~/Downloads
+
+# Filename patterns to match (glob-style)
+screenshot_patterns:
+  - "Screenshot *.png"
+  - "Screen Shot *.png"
+  - "Screen Recording *.mov"
+  - "Simulator Screen Shot*.png"
+  - "CleanShot *.png"
+
+# Where organized screenshots are stored
+output_dir: ~/Documents/screenshots
+
+# AI configuration (optional — screend works perfectly without it)
+ai:
+  enabled: true          # Set to false to disable AI entirely
+  auto_detect: true      # Auto-detect Ollama on startup
+  fallback: ocr          # "ocr" = use heuristics, "skip" = no analysis
+  ollama:
+    base_url: http://localhost:11434
+    model: gemma4:e2b
+    timeout: 30
+    max_retries: 3
+    temperature: 0.1     # Low for deterministic outputs
+
+# Available categories for classification
+categories:
+  - design
+  - code
+  - terminal
+  - ai
+  - meetings
+  - docs
+  - inspiration
+  - uncategorized
+
+# Organization mode: category | date | project | hybrid
+organization_mode: category
+
+# Debounce time in seconds — wait for file to finish writing
+debounce_seconds: 2.0
+
+# Local API server (for Raycast integration)
+serve_api: true
+api_port: 7899
+
+# macOS notifications when screenshots are processed
+notifications: false
+
+# Logging
+log_level: INFO
+
+# Filename constraints
+max_filename_length: 60
+
+# Processing
+max_concurrent_processing: 2
+retry_failed_after_seconds: 300
+
+# Retention (0 = disabled)
+archive_after_days: 0
+delete_after_days: 0
+
+# Ignore patterns — files matching these won't be processed
+ignore_patterns:
+  - "*.DS_Store"
+  - ".localized"
